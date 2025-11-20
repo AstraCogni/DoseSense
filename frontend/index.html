@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DoseSense Trainer</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- MathJax -->
+    <script>
+      window.MathJax = {
+        tex: { packages: { "[+]": ["cancel"] } },
+        svg: { fontCache: "global" },
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="title-area">
+        <h1>DOSESENSE <span class="thin">TRAINER</span></h1>
+        <div class="subtitle">Build dosing intuition, one chain at a time.</div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- LESSON NAVIGATION ----------------------------------------------------- -->
+      <nav class="lesson-nav" id="lessonNav"></nav>
+
+      <!-- MAIN CONTENT  -------------------------------------------------------- -->
+      <section class="content-grid">
+        <!-- LEFT: PRACTICE ZONE -->
+        <div class="practice-box card">
+          <h2 class="section-title">Practice Questions</h2>
+
+          <div class="problem-box">
+            <div class="problem-text" id="problemText">Loading...</div>
+            <div class="problem-meta" id="questionMeta"></div>
+          </div>
+
+          <!-- TARGET IDENTIFICATION (STEP 1 in dosing lessons) -->
+          <div id="targetStep" class="target-step" style="display:none;">
+            <div class="target-title">STEP 1 · WHAT ARE YOU SOLVING FOR?</div>
+            <div class="target-options" id="targetOptions"></div>
+          </div>
+
+          <!-- ANSWER INPUT -->
+          <div class="answer-row">
+            <div class="input-group">
+              <label for="answerInput">Your Answer</label>
+              <input
+                id="answerInput"
+                type="number"
+                inputmode="decimal"
+                step="0.0001"
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Unit</label>
+              <div id="unitDisplay" class="unit-pill"></div>
+            </div>
+
+            <button id="submitBtn" class="btn primary">Submit</button>
+            <button id="nextBtn" class="btn secondary">Next Question</button>
+          </div>
+
+          <!-- FEEDBACK CHIP -->
+          <div id="feedbackChip" class="feedback-zone"></div>
+
+          <!-- SOLUTION AREA -->
+          <div id="solutionBox" class="solution-box">
+            <div class="solution-empty">
+              Work the problem, then we’ll show the chain and intuition check.
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR -->
+        <aside class="sidebar card">
+
+          <h3 class="watch-title">Watch the Lesson</h3>
+          <div class="video-box">
+            <button id="videoLink" class="video-btn">
+              ▶ Video coming soon — practice first.
+            </button>
+          </div>
+
+          <h3 class="convert-title">Common Conversion Factors</h3>
+
+          <!-- conversion filter chips -->
+          <div class="conversion-filter" id="conversionFilter"></div>
+
+          <!-- factor list -->
+          <ul class="conversion-list" id="conversionList"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <!-- JS APP -->
+    <script src="app.js"></script>
+  </body>
+</html>

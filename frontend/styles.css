@@ -1,0 +1,440 @@
+:root {
+  --bg: #05060a;
+  --bg-soft: #0b0f19;
+  --card: #0f1322;
+  --card-soft: #080b14;
+  --accent: #35c1ff;
+  --accent-soft: rgba(53, 193, 255, 0.18);
+  --text: #e8edf7;
+  --muted: #8c96ad;
+  --border: #252b3c;
+  --danger: #ff5c7a;
+  --success: #3dd68c;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 999px;
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+}
+
+/* GLOBAL RESET-ish ------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top, #171b29 0, #05060a 45%, #020308 100%);
+  color: var(--text);
+}
+
+/* HEADER ------------------------------------------------------------------ */
+
+.header {
+  max-width: 1200px;
+  margin: 1.5rem auto 0.5rem;
+  padding: 0 1rem;
+}
+
+.title-area h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title-area .thin {
+  font-weight: 300;
+}
+
+.subtitle {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* MAIN LAYOUT ------------------------------------------------------------- */
+
+.main {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+}
+
+/* LESSON NAV -------------------------------------------------------------- */
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  margin-bottom: 1.1rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #080a10, #0f1220);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.lesson-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.86rem;
+  background: #101320;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.lesson-btn:hover {
+  border-color: var(--accent);
+  background: #121729;
+  color: var(--text);
+}
+
+.lesson-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #020308;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(53, 193, 255, 0.5);
+}
+
+/* GRID -------------------------------------------------------------------- */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1fr);
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CARD WRAPPER ------------------------------------------------------------ */
+
+.card {
+  background: var(--bg-soft);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  padding: 1rem 1.1rem 1.3rem;
+}
+
+/* PRACTICE AREA ----------------------------------------------------------- */
+
+.section-title {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+}
+
+.problem-box {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at top left, rgba(53, 193, 255, 0.15), #05060a);
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.problem-text {
+  font-size: 1rem;
+}
+
+.problem-meta {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* TARGET STEP ------------------------------------------------------------- */
+
+.target-step {
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  background: #050711;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.target-title {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.target-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.target-chip {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #080b14;
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.target-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.target-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ANSWER ROW -------------------------------------------------------------- */
+
+.answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.input-group label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+#answerInput {
+  background: #0b0f19;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.7rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  min-width: 4.5rem;
+}
+
+#answerInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(53, 193, 255, 0.5);
+}
+
+.unit-pill {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #05060a;
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-width: 3.2rem;
+  text-align: center;
+}
+
+/* BUTTONS ----------------------------------------------------------------- */
+
+.btn {
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.45rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #020308;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn.secondary:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: #101320;
+}
+
+/* FEEDBACK + SOLUTION ----------------------------------------------------- */
+
+.feedback-zone {
+  min-height: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.feedback-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  border: 1px solid transparent;
+}
+
+.feedback-chip.correct {
+  border-color: var(--success);
+  color: var(--success);
+  background: rgba(61, 214, 140, 0.06);
+}
+
+.feedback-chip.incorrect {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(255, 92, 122, 0.06);
+}
+
+.solution-box {
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  background: #050711;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.solution-empty {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.solution-title {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.35rem;
+}
+
+.solution-step {
+  margin-bottom: 0.3rem;
+}
+
+.solution-intuition {
+  margin-top: 0.4rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* SIDEBAR ----------------------------------------------------------------- */
+
+.sidebar {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.watch-title,
+.convert-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.video-box {
+  margin-bottom: 1rem;
+}
+
+.video-btn {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px dashed rgba(53, 193, 255, 0.7);
+  background: rgba(53, 193, 255, 0.12);
+  color: var(--accent);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* CONVERSION LIST --------------------------------------------------------- */
+
+.conversion-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.filter-chip {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #05060a;
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding: 0.17rem 0.6rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filter-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.conversion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.conversion-list li {
+  margin-bottom: 0.18rem;
+}
+
+.conversion-list code {
+  background: rgba(37, 43, 60, 0.9);
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+/* MISC -------------------------------------------------------------------- */
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
